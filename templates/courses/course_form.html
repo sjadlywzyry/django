@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}
+{% if course %}
+ویرایش دوره
+{% endif %}
+{% if not course %}
+تعریف دوره
+{% endif %}
+{% endblock %}
+{% block content %}
+<div class="card">
+{% if course %}
+<h2>
+ویرایش دوره
+</h2>
+{% endif %}
+{% if not course %}
+<h2>
+تعریف دوره جدید
+</h2>
+{% endif %}
+<form method="post">
+{% csrf_token %}
+{% if form.non_field_errors %}
+<div class="error">
+{{ form.non_field_errors }}
+</div>
+{% endif %}
+{% for field in form %}
+<div class="form-group">
+<label>
+{{ field.label }}
+</label>
+{{ field }}
+{% if field.help_text %}
+<div>
+<small>
+{{ field.help_text }}
+</small>
+</div>
+{% endif %}
+{% for error in field.errors %}
+<div class="error">
+{{ error }}
+</div>
+{% endfor %}
+</div>
+{% endfor %}
+<button class="btn btn-primary" type="submit">
+ذخیره
+</button>
+{% if course %}
+<a class="btn btn-secondary" href="{% url 'courses:course_detail' course.pk %}">
+انصراف
+</a>
+{% endif %}
+{% if not course %}
+<a class="btn btn-secondary" href="{% url 'courses:instructor_dashboard' %}">
+انصراف
+</a>
+{% endif %}
+</form>
+</div>
+{% endblock %}

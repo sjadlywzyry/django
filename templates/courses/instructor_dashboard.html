@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}
+داشبورد مدرس
+{% endblock %}
+{% block content %}
+<div class="card">
+<h2>
+داشبورد مدرس
+</h2>
+<p>
+<a class="btn btn-success" href="{% url 'courses:course_create' %}">
+تعریف دوره جدید
+</a>
+</p>
+{% if courses %}
+<table class="table">
+<tr>
+<th>عنوان</th>
+<th>موضوع</th>
+<th>وضعیت</th>
+<th>ظرفیت</th>
+<th>ثبت‌نام‌شده</th>
+<th>باقی‌مانده</th>
+<th>اقدامات</th>
+</tr>
+{% for c in courses %}
+<tr>
+<td>
+<a href="{% url 'courses:course_detail' c.pk %}">
+{{ c.title }}
+</a>
+</td>
+<td>
+{{ c.subject }}
+</td>
+<td>
+{{ c.get_status_display }}
+</td>
+<td>
+{{ c.capacity }}
+</td>
+<td>
+{{ c.active_students }}
+</td>
+<td>
+{{ c.seats_left }}
+</td>
+<td>
+<a href="{% url 'courses:course_update' c.pk %}">
+ویرایش
+</a>
+<a href="{% url 'courses:enrolled_students' c.pk %}">
+دانشجویان
+</a>
+<a href="{% url 'courses:session_create' c.pk %}">
+جلسه
+</a>
+</td>
+</tr>
+{% endfor %}
+</table>
+{% endif %}
+{% if not courses %}
+<p class="meta">
+هنوز دوره‌ای تعریف نکرده‌اید.
+</p>
+{% endif %}
+</div>
+{% endblock %}

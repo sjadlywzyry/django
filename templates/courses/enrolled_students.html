@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}
+دانشجویان دوره
+{% endblock %}
+{% block content %}
+<div class="card">
+<h2>
+دانشجویان دوره
+</h2>
+<p>
+{{ course.title }}
+</p>
+<p class="meta">
+ظرفیت:
+{{ course.capacity }}
+باقی‌مانده:
+{{ course.seats_left }}
+</p>
+{% if enrollments %}
+<table class="table">
+<tr>
+<th>دانشجو</th>
+<th>ایمیل</th>
+<th>وضعیت</th>
+<th>نمره</th>
+<th>زمان ثبت‌نام</th>
+<th>اقدام</th>
+</tr>
+{% for e in enrollments %}
+<tr>
+<td>
+{{ e.student }}
+</td>
+<td>
+{{ e.student.email }}
+</td>
+<td>
+{{ e.get_status_display }}
+</td>
+<td>
+{{ e.grade }}
+</td>
+<td>
+{{ e.enrolled_at }}
+</td>
+<td>
+<a href="{% url 'courses:grade_update' e.pk %}">
+ثبت نمره
+</a>
+</td>
+</tr>
+{% endfor %}
+</table>
+{% endif %}
+{% if not enrollments %}
+<p class="meta">
+هنوز دانشجویی ثبت‌نام نکرده است.
+</p>
+{% endif %}
+<p>
+<a class="btn btn-secondary" href="{% url 'courses:course_detail' course.pk %}">
+بازگشت به دوره
+</a>
+</p>
+</div>
+{% endblock %}

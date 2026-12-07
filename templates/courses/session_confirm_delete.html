@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}
+حذف جلسه
+{% endblock %}
+{% block content %}
+<div class="card">
+<h2>
+حذف جلسه
+</h2>
+<p>
+آیا از حذف این جلسه مطمئن هستید؟
+</p>
+<p>
+{{ session.title }}
+</p>
+<form method="post">
+{% csrf_token %}
+<button class="btn btn-danger" type="submit">
+بله، حذف شود
+</button>
+<a class="btn btn-secondary" href="{% url 'courses:course_detail' course.pk %}">
+انصراف
+</a>
+</form>
+</div>
+{% endblock %}

@@ -1,0 +1,182 @@
+{% extends "base.html" %}
+{% block title %}
+{{ course.title }}
+{% endblock %}
+{% block content %}
+<div class="card">
+<h2>
+{{ course.title }}
+</h2>
+<div>
+<span class="badge">
+{{ course.subject }}
+</span>
+<span class="badge">
+{{ course.get_delivery_mode_display }}
+</span>
+<span class="badge">
+{{ course.get_status_display }}
+</span>
+</div>
+<p>
+{{ course.description }}
+</p>
+<div>
+<p>
+مدرس:
+{{ course.instructor }}
+</p>
+<p>
+ظرفیت:
+{{ course.capacity }}
+</p>
+<p>
+باقی‌مانده:
+{{ course.seats_left }}
+</p>
+<p>
+هزینه:
+{{ course.fee }}
+تومان
+</p>
+<p>
+شروع:
+{{ course.starts_at }}
+</p>
+<p>
+پایان:
+{{ course.ends_at }}
+</p>
+</div>
+{% if can_enroll %}
+<form method="post" action="{% url 'courses:enroll_course' course.pk %}">
+{% csrf_token %}
+<button class="btn btn-success" type="submit">
+ثبت‌نام در این دوره
+</button>
+</form>
+{% endif %}
+{% if enroll_message %}
+<div class="alert alert-info">
+{{ enroll_message }}
+</div>
+{% endif %}
+{% if is_enrolled_active %}
+<a class="btn btn-secondary" href="{% url 'courses:my_courses' %}">
+مشاهده دوره‌های من
+</a>
+{% endif %}
+{% if is_owner %}
+<hr>
+<h4>
+اقدامات مدرس
+</h4>
+<p>
+<a class="btn btn-secondary" href="{% url 'courses:course_update' course.pk %}">
+ویرایش دوره
+</a>
+</p>
+<p>
+<a class="btn btn-secondary" href="{% url 'courses:session_create' course.pk %}">
+افزودن جلسه
+</a>
+</p>
+<p>
+<a class="btn btn-secondary" href="{% url 'courses:enrolled_students' course.pk %}">
+دانشجویان
+</a>
+</p>
+<p>
+<a class="btn btn-secondary" href="{% url 'courses:material_upload' course.pk %}">
+بارگذاری فایل
+</a>
+</p>
+{% endif %}
+</div>
+<div class="card">
+<h3>
+جلسات دوره
+</h3>
+{% if course.sessions.all %}
+<table class="table">
+<tr>
+<th>شماره</th>
+<th>عنوان</th>
+<th>شروع</th>
+<th>پایان</th>
+<th>مکان</th>
+{% if is_owner %}
+<th>اقدام</th>
+{% endif %}
+</tr>
+{% for s in course.sessions.all %}
+<tr>
+<td>
+{{ s.sequence }}
+</td>
+<td>
+{{ s.title }}
+</td>
+<td>
+{{ s.starts_at }}
+</td>
+<td>
+{{ s.ends_at }}
+</td>
+<td>
+{{ s.location }}
+{% if s.meeting_url %}
+<a href="{{ s.meeting_url }}">
+لینک جلسه
+</a>
+{% endif %}
+</td>
+{% if is_owner %}
+<td>
+<a href="{% url 'courses:session_update' s.pk %}">
+ویرایش
+</a>
+<a href="{% url 'courses:session_delete' s.pk %}">
+حذف
+</a>
+</td>
+{% endif %}
+</tr>
+{% endfor %}
+</table>
+{% endif %}
+</div>
+<div class="card">
+<h3>
+فایل‌های آموزشی
+</h3>
+{% if show_materials %}
+{% for m in course.materials.all %}
+<p>
+<a href="{{ m.file.url }}">
+{{ m.title }}
+</a>
+</p>
+{% endfor %}
+{% endif %}
+{% if not show_materials %}
+<p class="meta">
+فایل‌ها فقط برای دانشجویان ثبت‌نام‌شده نمایش داده می‌شود.
+</p>
+{% endif %}
+</div>
+{% if similar_courses %}
+<div class="card">
+<h3>
+دوره‌های مشابه
+</h3>
+{% for c in similar_courses %}
+<p>
+<a href="{% url 'courses:course_detail' c.pk %}">
+{{ c.title }}
+</a>
+</p>
+{% endfor %}
+</div>
+{% endif %}
+{% endblock %}

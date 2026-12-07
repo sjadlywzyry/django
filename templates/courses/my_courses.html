@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}
+دوره‌های من
+{% endblock %}
+{% block content %}
+<div class="card">
+<h2>
+دوره‌های ثبت‌نام‌شده من
+</h2>
+{% if enrollments %}
+<table class="table">
+<tr>
+<th>دوره</th>
+<th>مدرس</th>
+<th>وضعیت</th>
+<th>نمره</th>
+<th>زمان ثبت‌نام</th>
+</tr>
+{% for e in enrollments %}
+<tr>
+<td>
+<a href="{% url 'courses:course_detail' e.course.pk %}">
+{{ e.course.title }}
+</a>
+</td>
+<td>
+{{ e.course.instructor }}
+</td>
+<td>
+{{ e.get_status_display }}
+</td>
+<td>
+{{ e.grade }}
+</td>
+<td>
+{{ e.enrolled_at }}
+</td>
+</tr>
+{% endfor %}
+</table>
+{% endif %}
+{% if not enrollments %}
+<p>
+شما در هیچ دوره‌ای ثبت‌نام نکرده‌اید.
+<a href="{% url 'courses:course_list' %}">
+مشاهده دوره‌ها
+</a>
+</p>
+{% endif %}
+</div>
+{% endblock %}

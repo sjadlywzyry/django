@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}
+بارگذاری فایل
+{% endblock %}
+{% block content %}
+<div class="card">
+<h2>
+بارگذاری فایل
+</h2>
+<p>
+{{ course.title }}
+</p>
+<form method="post" enctype="multipart/form-data">
+{% csrf_token %}
+{% if form.non_field_errors %}
+<div class="error">
+{{ form.non_field_errors }}
+</div>
+{% endif %}
+{% for field in form %}
+<div class="form-group">
+<label>
+{{ field.label }}
+</label>
+{{ field }}
+{% for error in field.errors %}
+<div class="error">
+{{ error }}
+</div>
+{% endfor %}
+</div>
+{% endfor %}
+<button class="btn btn-primary" type="submit">
+بارگذاری
+</button>
+<a class="btn btn-secondary" href="{% url 'courses:course_detail' course.pk %}">
+انصراف
+</a>
+</form>
+</div>
+{% endblock %}

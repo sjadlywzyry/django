@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}
+ثبت‌نام
+{% endblock %}
+{% block content %}
+<div class="card">
+<h2>
+ثبت‌نام در سامانه
+</h2>
+<p class="meta">
+نقش خود را انتخاب کنید
+</p>
+<form method="post">
+{% csrf_token %}
+{% if form.non_field_errors %}
+<div class="error">
+{{ form.non_field_errors }}
+</div>
+{% endif %}
+{% for field in form %}
+<div class="form-group">
+<label>
+{{ field.label }}
+</label>
+{{ field }}
+{% if field.help_text %}
+<div>
+<small>
+{{ field.help_text }}
+</small>
+</div>
+{% endif %}
+{% for error in field.errors %}
+<div class="error">
+{{ error }}
+</div>
+{% endfor %}
+</div>
+{% endfor %}
+<button class="btn btn-primary" type="submit">
+ثبت‌نام
+</button>
+<a class="btn btn-secondary" href="{% url 'accounts:login' %}">
+قبلا ثبت‌نام کرده‌ام
+</a>
+</form>
+</div>
+{% endblock %}
